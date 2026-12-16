@@ -1,8 +1,7 @@
 import { CONFIG } from './config.js';
 import { updateClock } from './clock.js';
 import { updateWeather } from './weather.js';
-import { initBluetooth } from './bluetooth.js';
-import { initSpotify } from './spotify.js';
+import { initBattery } from './battery.js';
 
 let wakeLock = null;
 
@@ -30,22 +29,25 @@ function checkNightDimming() {
 }
 
 function initFullscreen() {
-  const btn = document.getElementById('fullscreen-btn');
-  btn.addEventListener('click', () => {
+  const enterFullscreen = () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
     }
+  };
+
+  document.getElementById('fullscreen-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) enterFullscreen();
+    else document.exitFullscreen().catch(() => {});
   });
+
+  document.addEventListener('pointerdown', enterFullscreen, { once: true });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   updateClock();
   updateWeather();
   checkNightDimming();
-  initBluetooth();
-  initSpotify();
+  initBattery();
   initFullscreen();
   requestWakeLock();
 
