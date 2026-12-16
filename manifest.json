@@ -1,0 +1,9 @@
+{
+  "name": "Living Room Smart Display",
+  "short_name": "Smart Display",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0f1419",
+  "theme_color": "#0f1419"
+}
