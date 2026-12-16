@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1419" />
+  <title>Living Room Smart Display</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="dashboard" class="dashboard">
+    <!-- Left Panel: Clock & Date -->
+    <section class="panel panel-clock">
+      <div class="top-bar">
+        <span class="location-badge">Palmerston North, NZ</span>
+        <button id="fullscreen-btn" class="icon-btn" title="Toggle Fullscreen">⛶</button>
+      </div>
+      <div class="clock-wrapper">
+        <div class="time-row">
+          <span id="clock-time" class="clock-time">--:--</span>
+          <span id="clock-seconds" class="clock-seconds">--</span>
+        </div>
+        <div id="clock-day" class="clock-day">Loading...</div>
+        <div id="clock-date" class="clock-date">--/--/----</div>
+      </div>
+      <div class="status-footer">
+        <span id="wakelock-status" class="status-pill">Screen Active</span>
+        <span id="dim-status" class="status-pill">Day Mode</span>
+      </div>
+    </section>
+
+    <!-- Right Panel: Weather, Bluetooth & Spotify -->
+    <section class="panel panel-widgets">
+      <!-- Weather Card -->
+      <div class="card weather-card">
+        <div class="card-header">
+          <span class="card-title">WEATHER</span>
+          <span id="weather-updated" class="card-meta">--:--</span>
+        </div>
+        <div class="weather-main">
+          <span id="weather-icon" class="weather-icon">⛅</span>
+          <div>
+            <div id="weather-temp" class="weather-temp">--°C</div>
+            <div id="weather-desc" class="weather-desc">Fetching weather...</div>
+          </div>
+        </div>
+        <div class="weather-stats">
+          <span id="weather-range">H: --° / L: --°</span>
+          <span id="weather-wind">Wind: -- km/h</span>
+        </div>
+      </div>
+
+      <!-- Bluetooth Control Card -->
+      <div class="card bt-card">
+        <div class="card-header">
+          <span class="card-title">BLUETOOTH</span>
+          <span id="bt-status" class="bt-badge offline">Disconnected</span>
+        </div>
+        <div class="bt-body">
+          <div id="bt-device-name" class="bt-device">No BLE device linked</div>
+          <div class="bt-actions">
+            <button id="bt-scan-btn" class="action-btn primary">Scan / Connect</button>
+            <button id="bt-disconnect-btn" class="action-btn" disabled>Disconnect</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spotify Library Card -->
+      <div class="card spotify-card">
+        <div class="card-header">
+          <span class="card-title">SPOTIFY LIBRARY</span>
+          <button id="spotify-add-toggle" class="mini-btn">+ Add</button>
+        </div>
+        <form id="spotify-add-form" class="spotify-form hidden">
+          <input id="sp-name" type="text" placeholder="Playlist name" required />
+          <input id="sp-uri" type="text" placeholder="spotify:playlist:... or URL" required />
+          <button type="submit" class="action-btn primary">Save</button>
+        </form>
+        <div id="spotify-list" class="spotify-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
