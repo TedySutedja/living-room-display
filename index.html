@@ -10,35 +10,31 @@
 </head>
 <body>
   <main id="dashboard" class="dashboard">
-    <!-- Left Panel: Clock & Date -->
-    <section class="panel panel-clock">
-      <div class="top-bar">
-        <span class="location-badge">Palmerston North, NZ</span>
-        <div class="top-actions">
-          <span id="battery-badge" class="battery-pill">🔋 --%</span>
-          <button id="fullscreen-btn" class="icon-btn" title="Toggle Fullscreen">⛶</button>
-        </div>
+    <!-- Top Header -->
+    <header class="top-bar">
+      <span class="location-badge">Palmerston North, NZ</span>
+      <button id="fullscreen-btn" class="icon-btn" title="Toggle Fullscreen">⛶</button>
+    </header>
+
+    <!-- Upper Section: Full-Width Clock + Single-Line Day & Date -->
+    <section class="clock-section">
+      <div class="time-row">
+        <span id="clock-time" class="clock-time">--:--</span>
+        <span id="clock-seconds" class="clock-seconds">--</span>
       </div>
-      <div class="clock-wrapper">
-        <div class="time-row">
-          <span id="clock-time" class="clock-time">--:--</span>
-          <span id="clock-seconds" class="clock-seconds">--</span>
-        </div>
-        <div id="clock-day" class="clock-day">Loading...</div>
-        <div id="clock-date" class="clock-date">--, -------- ----</div>
-      </div>
-      <div class="status-footer">
-        <span id="wakelock-status" class="status-pill">Screen Active</span>
-        <span id="dim-status" class="status-pill">Day Mode</span>
+      <div class="day-date-row">
+        <span id="clock-day" class="clock-day">Loading...</span>
+        <span class="day-date-sep">•</span>
+        <span id="clock-date" class="clock-date">-- -------- ----</span>
       </div>
     </section>
 
-    <!-- Right Panel: Weather -->
-    <section class="panel panel-widgets">
-      <div class="card weather-card">
-        <div class="card-header">
-          <span class="card-title">WEATHER</span>
-          <span id="weather-updated" class="card-meta">--:--</span>
+    <!-- Lower Section: Weather (Left) & Large Battery Visual (Right) -->
+    <section class="bottom-section">
+      <div class="weather-block">
+        <div class="weather-header">
+          <span class="section-label">WEATHER</span>
+          <span id="weather-updated" class="weather-meta">--:--</span>
         </div>
         <div class="weather-main">
           <span id="weather-icon" class="weather-icon">⛅</span>
@@ -50,6 +46,19 @@
         <div class="weather-stats">
           <span id="weather-range">H: --° / L: --°</span>
           <span id="weather-wind">Wind: -- km/h</span>
+        </div>
+      </div>
+
+      <div id="battery-block" class="battery-block">
+        <div class="battery-graphic" aria-hidden="true">
+          <div class="battery-shell">
+            <div id="battery-fill" class="battery-fill" style="width: 0%;"></div>
+          </div>
+          <div class="battery-cap"></div>
+        </div>
+        <div class="battery-info">
+          <div id="battery-percent" class="battery-percent">--%</div>
+          <div id="battery-state" class="battery-state">Checking...</div>
         </div>
       </div>
     </section>
