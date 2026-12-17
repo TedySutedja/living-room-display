@@ -1,7 +1,12 @@
 export async function initBattery() {
-  const badge = document.getElementById('battery-badge');
-  if (!badge || !('getBattery' in navigator)) {
-    if (badge) badge.textContent = '🔋 N/A';
+  const block = document.getElementById('battery-block');
+  const fill = document.getElementById('battery-fill');
+  const percentEl = document.getElementById('battery-percent');
+  const stateEl = document.getElementById('battery-state');
+
+  if (!block || !('getBattery' in navigator)) {
+    if (percentEl) percentEl.textContent = 'N/A';
+    if (stateEl) stateEl.textContent = 'Unsupported';
     return;
   }
 
@@ -11,18 +16,21 @@ export async function initBattery() {
     const render = () => {
       const level = Math.round(battery.level * 100);
       const isCharging = battery.charging;
-      const icon = isCharging ? '⚡' : '🔋';
 
-      badge.textContent = `${icon} ${level}%`;
-      badge.className = 'battery-pill';
-      if (isCharging) badge.classList.add('charging');
-      else if (level <= 20) badge.classList.add('low');
+      fill.style.width = `${level}%`;
+      percentEl.textContent = `${level}%`;
+      stateEl.textContent = isCharging ? 'Charging' : 'On Battery';
+
+      block.classList.remove('charging', 'low');
+      if (isCharging) block.classList.add('charging');
+      else if (level <= 20) block.classList.add('low');
     };
 
     render();
     battery.addEventListener('levelchange', render);
     battery.addEventListener('chargingchange', render);
   } catch {
-    badge.textContent = '🔋 --%';
+    percentEl.textContent = '--%';
+    stateEl.textContent = 'Unavailable';
   }
 }
