@@ -1,10 +1,10 @@
 :root {
   --bg: #0f1419;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --ok: #4ade80;
-  --warn: #f87171;
+  --text: #cbd5e1;
+  --muted: #7c8b9e;
+  --accent: #64748b;
+  --ok: #6ee7b7;
+  --warn: #fca5a5;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,6 +67,7 @@ body.night-dim { filter: brightness(0.65); }
   font-weight: 700;
   letter-spacing: -4px;
   line-height: 0.95;
+  color: var(--text);
 }
 
 .clock-seconds {
@@ -102,8 +103,8 @@ body.night-dim { filter: brightness(0.65); }
 .weather-meta { font-size: 0.8rem; color: var(--muted); }
 
 .weather-main { display: flex; align-items: center; gap: 16px; }
-.weather-icon { font-size: clamp(2.4rem, 5vw, 3.4rem); }
-.weather-temp { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; line-height: 1.05; }
+.weather-icon { font-size: clamp(2.4rem, 5vw, 3.4rem); filter: saturate(0.75) brightness(0.9); }
+.weather-temp { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; line-height: 1.05; color: var(--text); }
 .weather-desc { font-size: 0.95rem; color: var(--muted); margin-top: 2px; }
 
 .weather-stats {
@@ -159,5 +160,5 @@ body.night-dim { filter: brightness(0.65); }
 .battery-block.low .battery-percent { color: var(--warn); }
 
 .battery-info { text-align: left; }
-.battery-percent { font-size: clamp(1.8rem, 3.8vw, 2.8rem); font-weight: 700; line-height: 1.05; }
+.battery-percent { font-size: clamp(1.8rem, 3.8vw, 2.8rem); font-weight: 700; line-height: 1.05; color: var(--text); }
 .battery-state { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
