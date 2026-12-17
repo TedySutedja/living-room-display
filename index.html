@@ -3,33 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f1419" />
+  <meta name="theme-color" content="#090c10" />
   <title>Living Room Smart Display</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <main id="dashboard" class="dashboard">
-    <!-- Top Header -->
+    <!-- Top Bar: Only subtle fullscreen button -->
     <header class="top-bar">
-      <span class="location-badge">Palmerston North, NZ</span>
       <button id="fullscreen-btn" class="icon-btn" title="Toggle Fullscreen">⛶</button>
     </header>
 
-    <!-- Upper Section: Full-Width Clock + Single-Line Day & Date -->
+    <!-- Upper Section: Full-Width HH:MM:SS + Day & Date + Location -->
     <section class="clock-section">
       <div class="time-row">
-        <span id="clock-time" class="clock-time">--:--</span>
-        <span id="clock-seconds" class="clock-seconds">--</span>
+        <span id="clock-time" class="clock-time">--:--:--</span>
       </div>
       <div class="day-date-row">
         <span id="clock-day" class="clock-day">Loading...</span>
         <span class="day-date-sep">•</span>
         <span id="clock-date" class="clock-date">-- -------- ----</span>
       </div>
+      <div class="location-row">
+        <span class="location-badge">Palmerston North, NZ</span>
+      </div>
     </section>
 
-    <!-- Lower Section: Weather (Left) & Large Battery Visual (Right) -->
+    <!-- Lower Section: Compact Weather (Left) & Battery (Right) -->
     <section class="bottom-section">
       <div class="weather-block">
         <div class="weather-header">
