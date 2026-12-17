@@ -1,6 +1,7 @@
 :root {
   --bg: #090c10;
   --text: #94a3b8;
+  --sec-color: #475569;
   --muted: #475569;
   --accent: #64748b;
   --bat-normal: #94a3b8;
@@ -58,17 +59,23 @@ body.night-dim { filter: brightness(0.65); }
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: baseline;
+  font-size: clamp(3.6rem, 18.8vw, 21rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .clock-time {
-  font-size: clamp(3.8rem, 19.5vw, 22rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
   color: var(--text);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+}
+
+.clock-seconds {
+  color: var(--sec-color);
+  padding-right: 0.08em; /* ruang aman agar italic di ujung kanan tidak terpotong */
 }
 
 .day-date-row {
