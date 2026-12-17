@@ -6,17 +6,12 @@ import { initBattery } from './battery.js';
 let wakeLock = null;
 
 async function requestWakeLock() {
-  const statusEl = document.getElementById('wakelock-status');
   try {
     if ('wakeLock' in navigator) {
       wakeLock = await navigator.wakeLock.request('screen');
-      statusEl.textContent = 'Wake Lock: ON';
-      wakeLock.addEventListener('release', () => {
-        statusEl.textContent = 'Wake Lock: Re-acquiring';
-      });
     }
   } catch {
-    statusEl.textContent = 'Wake Lock: Fallback';
+    // Fallback handled by device screen settings
   }
 }
 
@@ -25,7 +20,6 @@ function checkNightDimming() {
   const { startHour, endHour } = CONFIG.nightMode;
   const isNight = hour >= startHour || hour < endHour;
   document.body.classList.toggle('night-dim', isNight);
-  document.getElementById('dim-status').textContent = isNight ? 'Night Dim (22:00-06:00)' : 'Day Mode';
 }
 
 function initFullscreen() {
